@@ -1,0 +1,26 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Build artifacts
+bin/
+obj/
+dist/
+build/
+*.exe
+*.dll
+*.pdb
+
+# Logs
+*.log
+logs/
