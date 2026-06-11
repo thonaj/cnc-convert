@@ -1,0 +1,16 @@
+StrategyCode,VectricLayerPattern,CarvecoTemplateName,Notes
+POCKET,POCKET_*_*,Pocket_EndMill.tpt,Standard pocket machining
+POCKET_ROUGH,POCKET_ROUGH_*_*,Pocket_Rough_EndMill.tpt,Roughing pass for pockets
+POCKET_FINISH,POCKET_FINISH_*_*,Pocket_Finish_EndMill.tpt,Finish pass for pockets
+PROFILE_ON,PROFILE_ON_*_*,Profile_On_EndMill.tpt,Profile toolpath on the line
+PROFILE_INSIDE,PROFILE_INSIDE_*_*,Profile_Inside_EndMill.tpt,Profile toolpath inside the vector
+PROFILE_OUTSIDE,PROFILE_OUTSIDE_*_*,Profile_Outside_EndMill.tpt,Profile toolpath outside the vector
+V_CARVE,V_CARVE_*_*,VCarve_VBit.tpt,V-carving with v-bit tool
+DRILL,DRILL_*_*,Drill_DrillBit.tpt,Drilling operation
+RAMP,RAMP_*_*,Ramp_EndMill.tpt,Ramping entry move
+ENGRAVING,ENGRAVING_*_*,Engraving_EngravingBit.tpt,Engraving operation
+TEXTURE,TEXTURE_*_*,Texture_BallNose.tpt,Texturing operation
+FLUTE,FLUTE_*_*,Flute_EndMill.tpt,Fluting operation
+MORTISE,MORTISE_*_*,Mortise_EndMill.tpt,Mortise operation
+DOVETAIL,DOVETAIL_*_*,Dovetail_DovetailBit.tpt,Dovetail joinery
+INLAY,INLAY_*_*,Inlay_VBit.tpt,Inlay operation

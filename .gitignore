@@ -1,26 +1,71 @@
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Environment
-.env
-.env.local
-
-# Build artifacts
+# .NET
 bin/
 obj/
-dist/
-build/
-*.exe
-*.dll
-*.pdb
+*.user
+*.suo
+*.sln.docstates
+*.userprefs
+*.DotSettings.user
+.vs/
+*.csproj.user
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# Visual Studio
+*.sln.ide/
+*.sln.ide.workspace
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Lua
+*.lua.swp
+*.lua.swo
+
+# Data directories (keep structure, ignore contents)
+data/inbox/*
+data/archive/*
+data/failed/*
+data/logs/*
+!data/inbox/.gitkeep
+!data/archive/.gitkeep
+!data/failed/.gitkeep
+!data/logs/.gitkeep
+
+# Template files (keep .tpt files, ignore generated)
+data/templates/*.bak
+
+# Environment / secrets
+appsettings.*.local.json
+*.env
+*.env.local
 
 # Logs
 *.log
-logs/

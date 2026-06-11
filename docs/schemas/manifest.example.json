@@ -1,0 +1,96 @@
+{
+  "manifestVersion": "1.0.0",
+  "sourceApplication": {
+    "name": "VCarve Pro",
+    "version": "11.5",
+    "projectFile": "C:\\Projects\\signage\\signboard.crv3d"
+  },
+  "jobInfo": {
+    "jobName": "Signboard - Main Street",
+    "units": "mm",
+    "createdAt": "2026-06-10T09:30:00Z",
+    "notes": "Double-sided sign with pocket lettering"
+  },
+  "material": {
+    "materialName": "HDPE_12mm",
+    "thickness": 12.0,
+    "width": 600.0,
+    "height": 400.0,
+    "feedRate": 2000.0,
+    "plungeRate": 800.0,
+    "spindleSpeed": 18000,
+    "passDepth": 3.0,
+    "stepover": 0.4
+  },
+  "machine": {
+    "machineName": "ShopBot PRSAlpha 96x48",
+    "postProcessor": "ShopBot_inch.pp",
+    "safeZ": 25.0,
+    "homePosition": { "x": 0, "y": 0, "z": 0 }
+  },
+  "toolpathGroups": [
+    {
+      "layerName": "POCKET_ROUGH_6MM_BatteryHousing",
+      "strategyCode": "POCKET_ROUGH",
+      "description": "Rough out battery housing pocket",
+      "enabled": true,
+      "order": 1,
+      "tool": {
+        "name": "6mm End Mill",
+        "diameter": 6.0,
+        "toolNumber": 1,
+        "type": "end_mill",
+        "feedRate": 2200.0,
+        "plungeRate": 600.0,
+        "spindleSpeed": 18000
+      },
+      "parameters": {
+        "passDepth": 3.0,
+        "stepover": 0.4,
+        "finishAllowance": 0.5
+      }
+    },
+    {
+      "layerName": "POCKET_FINISH_6MM_BatteryHousing",
+      "strategyCode": "POCKET_FINISH",
+      "description": "Finish pass battery housing pocket",
+      "enabled": true,
+      "order": 2,
+      "tool": {
+        "name": "6mm End Mill",
+        "diameter": 6.0,
+        "toolNumber": 1,
+        "type": "end_mill",
+        "feedRate": 1800.0,
+        "plungeRate": 500.0,
+        "spindleSpeed": 18000
+      },
+      "parameters": {
+        "passDepth": 1.0,
+        "stepover": 0.2
+      }
+    },
+    {
+      "layerName": "PROFILE_OUTSIDE_6MM_OuterShape",
+      "strategyCode": "PROFILE_OUTSIDE",
+      "description": "Cut out outer shape",
+      "enabled": true,
+      "order": 3,
+      "tool": {
+        "name": "6mm End Mill",
+        "diameter": 6.0,
+        "toolNumber": 1,
+        "type": "end_mill"
+      },
+      "parameters": {
+        "passDepth": 3.0,
+        "tabs": {
+          "enabled": true,
+          "width": 3.0,
+          "height": 1.0,
+          "spacing": 50.0
+        }
+      }
+    }
+  ]
+}

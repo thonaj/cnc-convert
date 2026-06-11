@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://cnc-bridge.local/schemas/manifest.json",
+  "title": "CNC Bridge Manifest",
+  "description": "Canonical data contract between Vectric and Carveco ecosystems",
+  "type": "object",
+  "required": [
+    "manifestVersion",
+    "sourceApplication",
+    "jobInfo",
+    "material",
+    "toolpathGroups"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "type": "string",
+      "description": "Semantic version of the manifest schema",
+      "enum": ["1.0.0"]
+    },
+    "sourceApplication": {
+      "type": "object",
+      "description": "Identifies the originating application",
+      "required": ["name", "version", "projectFile"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": ["VCarve Pro", "VCarve Desktop", "Aspire", "Carveco Maker", "Carveco Pro"]
+        },
+        "version": {
+          "type": "string",
+          "description": "Application version string",
+          "example": "11.5"
+        },
+        "projectFile": {
+          "type": "string",
+          "description": "Absolute or relative path to the source project file",
+          "example": "C:\\Projects\\signage\\signboard.crv3d"
+        }
+      }
+    },
+    "jobInfo": {
+      "type": "object",
+      "description": "Job-level metadata",
+      "required": ["jobName", "units", "createdAt"],
+      "properties": {
+        "jobName": {
+          "type": "string",
+          "description": "Human-readable job identifier",
+          "example": "Battery Housing - Rev 3"
+        },
+        "units": {
+          "type": "string",
+          "enum": ["mm", "inch"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp of manifest creation"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional user notes"
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "description": "Material and stock definition",
+      "required": ["materialName", "thickness", "width", "height"],
+      "properties": {
+        "materialName": {
+          "type": "string",
+          "description": "Material identifier (references material-library.json)",
+          "example": "HDPE_12mm"
+        },
+        "thickness": {
+          "type": "number",
+          "description": "Material thickness in job units",
+          "example": 12.0
+        },
+        "width": {
+          "type": "number",
+          "description": "Stock width in job units",
+          "example": 600.0
+        },
+        "height": {
+          "type": "number",
+          "description": "Stock height in job units",
+          "example": 900.0
+        },
+        "feedRate": {
+          "type": "number",
+          "description": "Default feed rate (units/min), overridable per toolpath"
+        },
+        "plungeRate": {
+          "type": "number",
+          "description": "Default plunge rate (units/min), overridable per toolpath"
+        },
+        "spindleSpeed": {
+          "type": "integer",
+          "description": "Default spindle speed (RPM), overridable per toolpath"
+        },
+        "passDepth": {
+          "type": "number",
+          "description": "Default pass depth in job units"
+        },
+        "stepover": {
+          "type": "number",
+          "description": "Default stepover as percentage (0.0 - 1.0)"
+        }
+      }
+    },
+    "machine": {
+      "type": "object",
+      "description": "Machine-specific settings (optional, can be set in Carveco)",
+      "properties": {
+        "machineName": {
+          "type": "string",
+          "example": "ShopBot PRSAlpha 96x48"
+        },
+        "postProcessor": {
+          "type": "string",
+          "description": "Post-processor file name",
+          "example": "ShopBot_inch.pp"
+        },
+        "safeZ": {
+          "type": "number",
+          "description": "Safe Z height in job units"
+        },
+        "homePosition": {
+          "type": "object",
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "z": { "type": "number" }
+          }
+        }
+      }
+    },
+    "toolpathGroups": {
+      "type": "array",
+      "description": "Ordered list of toolpath groups to apply",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/ToolpathGroup"
+      }
+    }
+  },
+  "definitions": {
+    "ToolpathGroup": {
+      "type": "object",
+      "required": ["layerName", "strategyCode", "tool"],
+      "properties": {
+        "layerName": {
+          "type": "string",
+          "description": "Original Vectric layer name (may encode strategy)",
+          "example": "POCKET_ROUGH_6MM_BatteryHousing"
+        },
+        "strategyCode": {
+          "type": "string",
+          "description": "Canonical strategy identifier",
+          "enum": [
+            "POCKET", "POCKET_ROUGH", "POCKET_FINISH",
+            "PROFILE_ON", "PROFILE_INSIDE", "PROFILE_OUTSIDE",
+            "V_CARVE", "DRILL", "RAMP",
+            "ENGRAVING", "TEXTURE", "FLUTE",
+            "MORTISE", "DOVETAIL", "INLAY"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of this toolpath group"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "tool": {
+          "type": "object",
+          "required": ["name", "diameter"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Tool name as defined in the tool database",
+              "example": "6mm End Mill"
+            },
+            "diameter": {
+              "type": "number",
+              "description": "Tool diameter in job units",
+              "example": 6.0
+            },
+            "toolNumber": {
+              "type": "integer",
+              "description": "ATC tool number (if applicable)"
+            },
+            "type": {
+              "type": "string",
+              "enum": ["end_mill", "ball_nose", "v_bit", "drill", "engraving"],
+              "description": "Tool geometry type"
+            },
+            "angle": {
+              "type": "number",
+              "description": "V-bit angle in degrees (for v_bit type only)"
+            },
+            "feedRate": {
+              "type": "number",
+              "description": "Override feed rate for this toolpath"
+            },
+            "plungeRate": {
+              "type": "number",
+              "description": "Override plunge rate for this toolpath"
+            },
+            "spindleSpeed": {
+              "type": "integer",
+              "description": "Override spindle speed (RPM)"
+            }
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Strategy-specific parameters",
+          "properties": {
+            "passDepth": {
+              "type": "number",
+              "description": "Depth per pass in job units"
+            },
+            "stepover": {
+              "type": "number",
+              "description": "Stepover as percentage (0.0 - 1.0)"
+            },
+            "flatAreaClearance": {
+              "type": "boolean",
+              "description": "Enable flat area clearance (for 3D strategies)"
+            },
+            "roughingOffset": {
+              "type": "number",
+              "description": "Roughing offset in job units"
+            },
+            "finishAllowance": {
+              "type": "number",
+              "description": "Finish allowance in job units"
+            },
+            "rampAngle": {
+              "type": "number",
+              "description": "Ramp angle in degrees"
+            },
+            "leadIn": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["none", "arc", "line", "helix"]
+                },
+                "length": { "type": "number" },
+                "angle": { "type": "number" }
+              }
+            },
+            "leadOut": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["none", "arc", "line"]
+                },
+                "length": { "type": "number" },
+                "angle": { "type": "number" }
+              }
+            },
+            "tabs": {
+              "type": "object",
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "width": { "type": "number" },
+                "height": { "type": "number" },
+                "spacing": { "type": "number" }
+              }
+            }
+          }
+        },
+        "templateFile": {
+          "type": "string",
+          "description": "Explicit Carveco .tpt template file to use (overrides strategy→template mapping)",
+          "example": "Pocket_6mm_EndMill.tpt"
+        },
+        "order": {
+          "type": "integer",
+          "description": "Execution order (1-based). Lower numbers execute first.",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

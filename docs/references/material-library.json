@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "description": "Shared material definitions for CNC Bridge",
+  "materials": {
+    "HDPE_12mm": {
+      "displayName": "HDPE - 12mm",
+      "category": "plastic",
+      "thickness": 12.0,
+      "units": "mm",
+      "defaultFeedRate": 2000.0,
+      "defaultPlungeRate": 800.0,
+      "defaultSpindleSpeed": 18000,
+      "defaultPassDepth": 3.0,
+      "defaultStepover": 0.4,
+      "notes": "High-density polyethylene, single-pass finish recommended"
+    },
+    "Plywood_18mm": {
+      "displayName": "Plywood - 18mm",
+      "category": "wood",
+      "thickness": 18.0,
+      "units": "mm",
+      "defaultFeedRate": 3000.0,
+      "defaultPlungeRate": 1500.0,
+      "defaultSpindleSpeed": 16000,
+      "defaultPassDepth": 6.0,
+      "defaultStepover": 0.45,
+      "notes": "Baltic birch plywood, climb cut for clean edges"
+    },
+    "MDF_6mm": {
+      "displayName": "MDF - 6mm",
+      "category": "wood_composite",
+      "thickness": 6.0,
+      "units": "mm",
+      "defaultFeedRate": 2500.0,
+      "defaultPlungeRate": 1000.0,
+      "defaultSpindleSpeed": 18000,
+      "defaultPassDepth": 3.0,
+      "defaultStepover": 0.4,
+      "notes": "Medium-density fiberboard, use dust collection"
+    },
+    "Acrylic_6mm": {
+      "displayName": "Cast Acrylic - 6mm",
+      "category": "plastic",
+      "thickness": 6.0,
+      "units": "mm",
+      "defaultFeedRate": 1500.0,
+      "defaultPlungeRate": 500.0,
+      "defaultSpindleSpeed": 12000,
+      "defaultPassDepth": 1.5,
+      "defaultStepover": 0.3,
+      "notes": "Cast acrylic, use single-flute O-flute bit, reduce speed to prevent melting"
+    },
+    "Aluminum_3mm": {
+      "displayName": "Aluminum 6061 - 3mm",
+      "category": "metal",
+      "thickness": 3.0,
+      "units": "mm",
+      "defaultFeedRate": 800.0,
+      "defaultPlungeRate": 300.0,
+      "defaultSpindleSpeed": 10000,
+      "defaultPassDepth": 0.5,
+      "defaultStepover": 0.2,
+      "notes": "Aluminum 6061, use coolant mist, climb cut, small stepover"
+    }
+  }
+}
